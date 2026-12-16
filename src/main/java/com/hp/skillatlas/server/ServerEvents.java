@@ -209,7 +209,7 @@ public final class ServerEvents {
                 }
             }
             if (!player.getAbilities().instabuild && !player.isSpectator()
-                    && event.getState().is(Tags.Blocks.ORES) && event.getDroppedExperience() > 0) {
+                    && event.getState().is(Tags.BlockItems.ORES.block()) && event.getDroppedExperience() > 0) {
                 double bonus = SkillAttributes.value(player, SkillAttributes.MINING_EXPERIENCE);
                 if (bonus != 0.0D) {
                     int original = event.getDroppedExperience();
