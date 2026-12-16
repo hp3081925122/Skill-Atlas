@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -451,36 +451,36 @@ public class TextInput extends Widget {
         boolean ctrl = com.hp.skillatlas.client.ui.Ui.hasControlDown();
         boolean shift = com.hp.skillatlas.client.ui.Ui.hasShiftDown();
         blink = Util.getMillis();
-        if (ctrl && key == GLFW.GLFW_KEY_A) {
+        if (ctrl && key == InputConstants.KEY_A) {
             anchor = 0;
             cursor = text.length();
             return true;
         }
-        if (ctrl && (key == GLFW.GLFW_KEY_C || key == GLFW.GLFW_KEY_X)) {
+        if (ctrl && (key == InputConstants.KEY_C || key == InputConstants.KEY_X)) {
             int a = Math.min(cursor, anchor);
             int b = Math.max(cursor, anchor);
             if (a != b) {
                 Minecraft.getInstance().keyboardHandler.setClipboard(text.substring(a, b));
-                if (key == GLFW.GLFW_KEY_X) {
+                if (key == InputConstants.KEY_X) {
                     insert("");
                 }
             }
             return true;
         }
-        if (ctrl && key == GLFW.GLFW_KEY_V) {
+        if (ctrl && key == InputConstants.KEY_V) {
             insert(Minecraft.getInstance().keyboardHandler.getClipboard());
             return true;
         }
         switch (key) {
-            case GLFW.GLFW_KEY_BACKSPACE -> {
+            case InputConstants.KEY_BACKSPACE -> {
                 delete(-1, ctrl);
                 return true;
             }
-            case GLFW.GLFW_KEY_DELETE -> {
+            case InputConstants.KEY_DELETE -> {
                 delete(1, ctrl);
                 return true;
             }
-            case GLFW.GLFW_KEY_LEFT -> {
+            case InputConstants.KEY_LEFT -> {
                 if (ctrl) {
                     moveTo(wordFrom(cursor, -1), shift);
                 } else if (!shift && cursor != anchor) {
@@ -490,7 +490,7 @@ public class TextInput extends Widget {
                 }
                 return true;
             }
-            case GLFW.GLFW_KEY_RIGHT -> {
+            case InputConstants.KEY_RIGHT -> {
                 if (ctrl) {
                     moveTo(wordFrom(cursor, 1), shift);
                 } else if (!shift && cursor != anchor) {
@@ -500,21 +500,21 @@ public class TextInput extends Widget {
                 }
                 return true;
             }
-            case GLFW.GLFW_KEY_UP -> {
+            case InputConstants.KEY_UP -> {
                 if (multiline) {
                     vertical(-1, shift);
                     return true;
                 }
                 return false;
             }
-            case GLFW.GLFW_KEY_DOWN -> {
+            case InputConstants.KEY_DOWN -> {
                 if (multiline) {
                     vertical(1, shift);
                     return true;
                 }
                 return false;
             }
-            case GLFW.GLFW_KEY_HOME -> {
+            case InputConstants.KEY_HOME -> {
                 if (multiline && !ctrl) {
                     moveTo(lines().get(lineOf(cursor))[0], shift);
                 } else {
@@ -522,7 +522,7 @@ public class TextInput extends Widget {
                 }
                 return true;
             }
-            case GLFW.GLFW_KEY_END -> {
+            case InputConstants.KEY_END -> {
                 if (multiline && !ctrl) {
                     moveTo(lines().get(lineOf(cursor))[1], shift);
                 } else {
@@ -530,7 +530,7 @@ public class TextInput extends Widget {
                 }
                 return true;
             }
-            case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER -> {
+            case InputConstants.KEY_RETURN, InputConstants.KEY_NUMPADENTER -> {
                 if (multiline) {
                     insert("\n");
                 } else if (onEnter != null) {
@@ -539,7 +539,7 @@ public class TextInput extends Widget {
                 return true;
             }
             default -> {
-                return key != GLFW.GLFW_KEY_ESCAPE && key != GLFW.GLFW_KEY_TAB && !ctrl;
+                return key != InputConstants.KEY_ESCAPE && key != InputConstants.KEY_TAB && !ctrl;
             }
         }
     }

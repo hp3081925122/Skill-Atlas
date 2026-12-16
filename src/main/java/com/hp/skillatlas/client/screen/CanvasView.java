@@ -31,7 +31,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
-import org.lwjgl.glfw.GLFW;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -1202,29 +1201,30 @@ public final class CanvasView extends Widget {
 
     @Override
     public boolean key(int key, int scan, int mods) {
-        if (key == GLFW.GLFW_KEY_HOME) {
+        if (key == InputConstants.KEY_HOME) {
             fit();
             return true;
         }
-        if (key == GLFW.GLFW_KEY_EQUAL || key == GLFW.GLFW_KEY_KP_ADD) {
+        if (key == InputConstants.KEY_EQUALS || key == InputConstants.KEY_ADD) {
             zoomAt(cx(), cy(), zoom() * 1.25F);
             return true;
         }
-        if (key == GLFW.GLFW_KEY_MINUS || key == GLFW.GLFW_KEY_KP_SUBTRACT) {
+        // SDL3 小键盘减号扫描码紧邻 KEY_ADD(87) 之前，为 86。
+        if (key == InputConstants.KEY_MINUS || key == InputConstants.KEY_ADD - 1) {
             zoomAt(cx(), cy(), zoom() / 1.25F);
             return true;
         }
         boolean ctrl = com.hp.skillatlas.client.ui.Ui.hasControlDown();
-        if (key == GLFW.GLFW_KEY_SPACE) {
+        if (key == InputConstants.KEY_SPACE) {
             fit(false);
             return true;
         }
-        if (!ctrl && (key == GLFW.GLFW_KEY_0 || key == GLFW.GLFW_KEY_KP_0)) {
+        if (!ctrl && (key == InputConstants.KEY_0 || key == InputConstants.KEY_NUMPAD0)) {
             zoomAt(cx(), cy(), 1.0F);
             return true;
         }
         List<String> cats = new ArrayList<>(ClientAtlas.definition.categories.keySet());
-        if (key == GLFW.GLFW_KEY_TAB && !cats.isEmpty()) {
+        if (key == InputConstants.KEY_TAB && !cats.isEmpty()) {
             int step = 1;
             if (com.hp.skillatlas.client.ui.Ui.hasShiftDown()) {
                 step = -1;
@@ -1233,8 +1233,8 @@ public final class CanvasView extends Widget {
             main.selectCategory(cats.get(index));
             return true;
         }
-        if (!ctrl && key >= GLFW.GLFW_KEY_1 && key <= GLFW.GLFW_KEY_9) {
-            int index = key - GLFW.GLFW_KEY_1;
+        if (!ctrl && key >= InputConstants.KEY_1 && key <= InputConstants.KEY_9) {
+            int index = key - InputConstants.KEY_1;
             if (index < cats.size()) {
                 main.selectCategory(cats.get(index));
             }
@@ -1243,59 +1243,59 @@ public final class CanvasView extends Widget {
         if (!ClientAtlas.editMode) {
             return false;
         }
-        if (ctrl && key == GLFW.GLFW_KEY_Z) {
+        if (ctrl && key == InputConstants.KEY_Z) {
             EditActions.undo(main);
             return true;
         }
         CanvasImage picture = selectedImage();
         if (picture != null && !ctrl) {
-            if (key == GLFW.GLFW_KEY_DELETE || key == GLFW.GLFW_KEY_BACKSPACE) {
+            if (key == InputConstants.KEY_DELETE || key == InputConstants.KEY_BACKSPACE) {
                 deleteImage(picture);
                 return true;
             }
-            if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER || key == GLFW.GLFW_KEY_F2) {
+            if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER || key == InputConstants.KEY_F2) {
                 main.stack.push(new CanvasImageDialog(main, ClientAtlas.category, picture, false));
                 return true;
             }
-            if (key == GLFW.GLFW_KEY_ESCAPE) {
+            if (key == InputConstants.KEY_ESCAPE) {
                 selectedImageId = "";
                 return true;
             }
         }
         List<SkillNode> sel = selectedNodes();
-        if (ctrl && key == GLFW.GLFW_KEY_A) {
+        if (ctrl && key == InputConstants.KEY_A) {
             selectAll();
             return true;
         }
-        if (ctrl && key == GLFW.GLFW_KEY_D) {
+        if (ctrl && key == InputConstants.KEY_D) {
             ClientAtlas.SELECTION.clear();
             selectedImageId = "";
             return true;
         }
-        if (ctrl && key == GLFW.GLFW_KEY_C) {
+        if (ctrl && key == InputConstants.KEY_C) {
             if (!sel.isEmpty()) {
                 EditActions.copy(main, sel);
             }
             return true;
         }
-        if (ctrl && key == GLFW.GLFW_KEY_X) {
+        if (ctrl && key == InputConstants.KEY_X) {
             if (!sel.isEmpty()) {
                 EditActions.cut(main, sel);
             }
             return true;
         }
-        if (ctrl && key == GLFW.GLFW_KEY_V) {
+        if (ctrl && key == InputConstants.KEY_V) {
             int[] at = pastePoint();
             EditActions.paste(main, at[0], at[1], !com.hp.skillatlas.client.ui.Ui.hasShiftDown());
             return true;
         }
-        if (key == GLFW.GLFW_KEY_DELETE || key == GLFW.GLFW_KEY_BACKSPACE) {
+        if (key == InputConstants.KEY_DELETE || key == InputConstants.KEY_BACKSPACE) {
             if (!sel.isEmpty()) {
                 EditActions.delete(main, sel, !com.hp.skillatlas.client.ui.Ui.hasShiftDown());
             }
             return true;
         }
-        if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER || key == GLFW.GLFW_KEY_F2) {
+        if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER || key == InputConstants.KEY_F2) {
             if (sel.size() == 1) {
                 NodeEditorDialog.edit(main, sel.get(0));
             } else if (sel.size() > 1) {
@@ -1305,13 +1305,13 @@ public final class CanvasView extends Widget {
         }
         int dx = 0;
         int dy = 0;
-        if (key == GLFW.GLFW_KEY_LEFT) {
+        if (key == InputConstants.KEY_LEFT) {
             dx = -1;
-        } else if (key == GLFW.GLFW_KEY_RIGHT) {
+        } else if (key == InputConstants.KEY_RIGHT) {
             dx = 1;
-        } else if (key == GLFW.GLFW_KEY_UP) {
+        } else if (key == InputConstants.KEY_UP) {
             dy = -1;
-        } else if (key == GLFW.GLFW_KEY_DOWN) {
+        } else if (key == InputConstants.KEY_DOWN) {
             dy = 1;
         }
         if ((dx != 0 || dy != 0) && picture != null) {
@@ -1344,7 +1344,7 @@ public final class CanvasView extends Widget {
         SkillNode n = nodeAt(mx, my);
         if (n != null) {
             List<Component> lines = NodeTooltip.lines(n);
-            if (ClientAtlas.editMode && InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), GLFW.GLFW_KEY_F1)) {
+            if (ClientAtlas.editMode && InputConstants.isKeyDown(InputConstants.KEY_F1)) {
                 lines = new ArrayList<>(lines);
                 lines.add(Component.translatable("skill_atlas.ui.debug.id", n.id).withStyle(s -> s.withColor(0x8A93A8)));
                 lines.add(Component.translatable("skill_atlas.ui.debug.pos", n.x, n.y).withStyle(s -> s.withColor(0x8A93A8)));

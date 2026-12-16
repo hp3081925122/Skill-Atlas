@@ -5,7 +5,7 @@ import com.hp.skillatlas.client.ui.Dialog;
 import com.hp.skillatlas.client.ui.Label;
 import com.hp.skillatlas.client.ui.Theme;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.List;
 
@@ -52,7 +52,7 @@ public final class ConfirmDialog extends Dialog {
 
     @Override
     public boolean key(int key, int scan, int mods) {
-        if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
+        if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER) {
             close();
             action.run();
             return true;

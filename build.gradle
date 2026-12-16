@@ -1,4 +1,4 @@
-// 当前文件使用 26.2 NeoForge 的开发、构建和测试配置。
+// 当前文件使用 26.3 NeoForge 的开发、构建和测试配置。
 plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.148'

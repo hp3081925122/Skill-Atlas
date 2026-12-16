@@ -8,6 +8,7 @@ import com.hp.skillatlas.client.ui.LayerStack;
 import com.hp.skillatlas.client.ui.Ui;
 import com.hp.skillatlas.data.SkillNode;
 import com.hp.skillatlas.network.ResultPacket;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -16,7 +17,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 public final class AtlasScreen extends Screen {
     public final LayerStack stack = new LayerStack();
@@ -140,10 +140,10 @@ public final class AtlasScreen extends Screen {
                 return true;
             }
         }
-        if (stack.key(key, event.scancode(), event.modifiers())) {
+        if (stack.key(key, event.keycode(), event.modifiers())) {
             return true;
         }
-        if (key == GLFW.GLFW_KEY_ESCAPE) {
+        if (key == InputConstants.KEY_ESCAPE) {
             onClose();
             return true;
         }

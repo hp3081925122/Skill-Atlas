@@ -159,7 +159,7 @@ public final class Names {
                     ClientAdvancements adv = Minecraft.getInstance().getConnection().getAdvancements();
                     AdvancementHolder a = adv.get(r);
                     if (a != null && a.value().display().isPresent()) {
-                        return a.value().display().orElseThrow().getTitle().copy();
+                        return a.value().display().orElseThrow().title().copy();
                     }
                 }
             }

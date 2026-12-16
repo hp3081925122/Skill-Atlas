@@ -1,7 +1,7 @@
 package com.hp.skillatlas.client.ui;
 
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 public abstract class Dialog extends Layer {
     protected static final float HEADER = 22;
@@ -89,7 +89,7 @@ public abstract class Dialog extends Layer {
 
     @Override
     public boolean key(int key, int scan, int mods) {
-        if (key == GLFW.GLFW_KEY_ESCAPE) {
+        if (key == InputConstants.KEY_ESCAPE) {
             if (Ui.focus != null) {
                 Ui.focus(null);
                 return true;

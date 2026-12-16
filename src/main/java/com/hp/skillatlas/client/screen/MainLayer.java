@@ -23,7 +23,7 @@ import com.hp.skillatlas.network.ResultPacket;
 import net.minecraft.util.Util;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.List;
 
@@ -300,11 +300,11 @@ public final class MainLayer extends Layer {
 
     @Override
     public boolean key(int key, int scan, int mods) {
-        if (com.hp.skillatlas.client.ui.Ui.hasControlDown() && key == GLFW.GLFW_KEY_F) {
+        if (com.hp.skillatlas.client.ui.Ui.hasControlDown() && key == InputConstants.KEY_F) {
             Ui.focus(search);
             return true;
         }
-        if (key == GLFW.GLFW_KEY_ESCAPE) {
+        if (key == InputConstants.KEY_ESCAPE) {
             if (Ui.focus != null) {
                 Ui.focus(null);
                 return true;

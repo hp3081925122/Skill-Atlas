@@ -3,6 +3,7 @@ package com.hp.skillatlas.server;
 import com.hp.skillatlas.SkillAtlas;
 import com.hp.skillatlas.SkillAttributes;
 import com.mojang.serialization.MapCodec;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -17,11 +18,13 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 
+import java.util.Optional;
+
 public final class StoneMineralsModifier extends LootModifier {
     public static final MapCodec<StoneMineralsModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> codecStart(inst).apply(inst, StoneMineralsModifier::new));
 
-    public StoneMineralsModifier(LootItemCondition[] conditions, int priority) {
-        super(conditions, priority);
+    public StoneMineralsModifier(Optional<Holder<LootItemCondition>> condition, int priority) {
+        super(condition, priority);
     }
 
     @Override
@@ -29,10 +32,10 @@ public final class StoneMineralsModifier extends LootModifier {
         if (FortuneModifier.isRerolling()) {
             return loot;
         }
-        BlockState state = ctx.getOptionalParameter(LootContextParams.BLOCK_STATE);
+        BlockState state = ctx.getOptional(LootContextParams.BLOCK_STATE);
         if (state == null || !state.is(Blocks.STONE)
                 || state.getBlock().getLootTable().map(ResourceKey::identifier).filter(ctx.getQueriedLootTableId()::equals).isEmpty()
-                || !(ctx.getOptionalParameter(LootContextParams.THIS_ENTITY) instanceof ServerPlayer player)
+                || !(ctx.getOptional(LootContextParams.THIS_ENTITY) instanceof ServerPlayer player)
                 || player.getAbilities().instabuild || player.isSpectator()) {
             return loot;
         }
@@ -53,7 +56,7 @@ public final class StoneMineralsModifier extends LootModifier {
         }
         loot.add(reward);
         SkillAtlas.LOGGER.debug("Stone mineral bonus for {} at {}: {}, priority={}, stacks={}",
-                player.getGameProfile().name(), ctx.getOptionalParameter(LootContextParams.ORIGIN), reward, priority(), loot.size());
+                player.getGameProfile().name(), ctx.getOptional(LootContextParams.ORIGIN), reward, priority(), loot.size());
         return loot;
     }
 

@@ -1,7 +1,7 @@
 package com.hp.skillatlas.client.ui;
 
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -146,7 +146,7 @@ public class ContextMenu extends Layer {
 
     @Override
     public boolean key(int key, int scan, int mods) {
-        if (key == GLFW.GLFW_KEY_ESCAPE) {
+        if (key == InputConstants.KEY_ESCAPE) {
             close();
             return true;
         }

@@ -5,6 +5,7 @@ import com.hp.skillatlas.SkillAttributes;
 import com.hp.skillatlas.data.ExperienceMath;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.EnchantmentMenu;
@@ -56,7 +57,7 @@ public final class EnchantingTransactions {
                 ItemStack extra = result.copy();
                 extra.setCount(1);
                 if (!player.getInventory().add(extra) && !extra.isEmpty()) {
-                    player.drop(extra, false);
+                    player.drop(extra, false, Prediction.SERVER_ONLY);
                 }
             }
             menu.broadcastChanges();

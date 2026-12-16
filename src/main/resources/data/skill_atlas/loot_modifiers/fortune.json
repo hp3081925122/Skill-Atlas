@@ -1,5 +1,4 @@
 {
   "type": "skill_atlas:fortune",
-  "priority": 1,
-  "conditions": []
+  "priority": 1
 }

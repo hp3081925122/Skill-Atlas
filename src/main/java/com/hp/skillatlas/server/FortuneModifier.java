@@ -26,12 +26,14 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStackTemplate;
 
 import java.util.Map;
+import java.util.Optional;
 
 public final class FortuneModifier extends LootModifier {
     public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> SERIALIZERS = DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, SkillAtlas.MOD_ID);
@@ -39,8 +41,8 @@ public final class FortuneModifier extends LootModifier {
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<StoneMineralsModifier>> STONE_MINERALS = SERIALIZERS.register("stone_minerals", () -> StoneMineralsModifier.CODEC);
     private static final ThreadLocal<Boolean> ACTIVE = ThreadLocal.withInitial(() -> false);
 
-    public FortuneModifier(LootItemCondition[] conditions, int priority) {
-        super(conditions, priority);
+    public FortuneModifier(Optional<Holder<LootItemCondition>> condition, int priority) {
+        super(condition, priority);
     }
 
     public static void register(IEventBus bus) {
@@ -56,10 +58,10 @@ public final class FortuneModifier extends LootModifier {
         if (ACTIVE.get()) {
             return loot;
         }
-        BlockState state = ctx.getOptionalParameter(LootContextParams.BLOCK_STATE);
-        ItemInstance tool = ctx.getOptionalParameter(LootContextParams.TOOL);
-        Entity entity = ctx.getOptionalParameter(LootContextParams.THIS_ENTITY);
-        Vec3 origin = ctx.getOptionalParameter(LootContextParams.ORIGIN);
+        BlockState state = ctx.getOptional(LootContextParams.BLOCK_STATE);
+        ItemInstance tool = ctx.getOptional(LootContextParams.TOOL);
+        Entity entity = ctx.getOptional(LootContextParams.THIS_ENTITY);
+        Vec3 origin = ctx.getOptional(LootContextParams.ORIGIN);
         if (state == null || tool == null || origin == null || !(entity instanceof Player player)) {
             return loot;
         }
@@ -88,8 +90,8 @@ public final class FortuneModifier extends LootModifier {
                 .withParameter(LootContextParams.BLOCK_STATE, state)
                 .withParameter(LootContextParams.TOOL, boosted)
                 .withOptionalParameter(LootContextParams.THIS_ENTITY, entity)
-                .withOptionalParameter(LootContextParams.BLOCK_ENTITY, ctx.getOptionalParameter(LootContextParams.BLOCK_ENTITY))
-                .withOptionalParameter(LootContextParams.EXPLOSION_RADIUS, ctx.getOptionalParameter(LootContextParams.EXPLOSION_RADIUS))
+                .withOptionalParameter(LootContextParams.BLOCK_ENTITY, ctx.getOptional(LootContextParams.BLOCK_ENTITY))
+                .withOptionalParameter(LootContextParams.EXPLOSION_RADIUS, ctx.getOptional(LootContextParams.EXPLOSION_RADIUS))
                 .create(LootContextParamSets.BLOCK);
         LootTable table = ctx.getLevel().getServer().reloadableRegistries().getLootTable(state.getBlock().getLootTable().orElseThrow());
         ACTIVE.set(true);

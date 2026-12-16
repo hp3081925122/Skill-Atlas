@@ -17,7 +17,7 @@ public final class SkillAtlas {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public SkillAtlas(IEventBus bus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, AtlasConfig.SERVER_SPEC);
+        container.registerConfig(ModConfig.Type.SYNCED, AtlasConfig.SERVER_SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, AtlasConfig.CLIENT_SPEC);
         SkillAttributes.register(bus);
         FortuneModifier.register(bus);

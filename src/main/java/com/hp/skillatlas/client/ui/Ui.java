@@ -2,23 +2,22 @@ package com.hp.skillatlas.client.ui;
 
 public final class Ui {
     private static boolean held(int left, int right) {
-        var window = net.minecraft.client.Minecraft.getInstance().getWindow();
-        return com.mojang.blaze3d.platform.InputConstants.isKeyDown(window, left)
-                || com.mojang.blaze3d.platform.InputConstants.isKeyDown(window, right);
+        return com.mojang.blaze3d.platform.InputConstants.isKeyDown(left)
+                || com.mojang.blaze3d.platform.InputConstants.isKeyDown(right);
     }
 
     public static boolean hasShiftDown() {
-        return held(org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_SHIFT, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT);
+        return held(com.mojang.blaze3d.platform.InputConstants.KEY_LSHIFT, com.mojang.blaze3d.platform.InputConstants.KEY_RSHIFT);
     }
 
     public static boolean hasAltDown() {
-        return held(org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_ALT, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_ALT);
+        return held(com.mojang.blaze3d.platform.InputConstants.KEY_LALT, com.mojang.blaze3d.platform.InputConstants.KEY_RALT);
     }
 
     public static boolean hasControlDown() {
-        return net.minecraft.client.input.InputQuirks.EDIT_SHORTCUT_KEY_MODIFIER == 8
-                ? held(org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_SUPER, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SUPER)
-                : held(org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_CONTROL, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_CONTROL);
+        return net.minecraft.client.input.InputQuirks.REPLACE_CTRL_KEY_WITH_CMD_KEY
+                ? held(com.mojang.blaze3d.platform.InputConstants.KEY_LGUI, com.mojang.blaze3d.platform.InputConstants.KEY_RGUI)
+                : held(com.mojang.blaze3d.platform.InputConstants.KEY_LCONTROL, com.mojang.blaze3d.platform.InputConstants.KEY_RCONTROL);
     }
 
     public static Widget focus;

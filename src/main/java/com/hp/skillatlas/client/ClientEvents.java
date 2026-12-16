@@ -20,12 +20,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import org.lwjgl.glfw.GLFW;
 
 public final class ClientEvents {
     public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(SkillAtlas.id("general"));
-    public static final KeyMapping OPEN = new KeyMapping("key.skill_atlas.open", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, CATEGORY);
-    public static final KeyMapping REFUND = new KeyMapping("key.skill_atlas.refund", KeyConflictContext.GUI, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CATEGORY);
+    public static final KeyMapping OPEN = new KeyMapping("key.skill_atlas.open", KeyConflictContext.IN_GAME, InputConstants.Type.KEYBOARD, InputConstants.KEY_K, CATEGORY);
+    public static final KeyMapping REFUND = new KeyMapping("key.skill_atlas.refund", KeyConflictContext.GUI, InputConstants.Type.KEYBOARD, InputConstants.KEY_R, CATEGORY);
 
     private ClientEvents() {
     }

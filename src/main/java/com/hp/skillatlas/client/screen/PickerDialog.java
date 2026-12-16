@@ -334,13 +334,13 @@ public final class PickerDialog extends Dialog {
         List<Entry> out = new ArrayList<>();
         ClientPacketListener conn = Minecraft.getInstance().getConnection();
         if (conn != null) {
-            for (AdvancementNode node : conn.getAdvancements().getTree().nodes()) {
+            for (AdvancementNode node : conn.getAdvancements().tree().nodes()) {
                 var a = node.holder();
                 var display = a.value().display().orElse(null);
                 if (display == null) {
                     continue;
                 }
-                out.add(new Entry(a.id().toString(), display.getTitle(), stackIcon(display.getIcon().create()), modName(a.id())));
+                out.add(new Entry(a.id().toString(), display.title(), stackIcon(display.icon().create()), modName(a.id())));
             }
         }
         out.sort(Comparator.comparing(e -> e.id));
@@ -485,7 +485,7 @@ public final class PickerDialog extends Dialog {
 
     @Override
     public boolean key(int key, int scan, int mods) {
-        if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) {
+        if (key == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE) {
             close();
             return true;
         }

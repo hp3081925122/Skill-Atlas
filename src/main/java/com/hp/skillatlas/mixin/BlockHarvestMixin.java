@@ -23,9 +23,7 @@ import java.util.List;
 @Mixin(Block.class)
 public abstract class BlockHarvestMixin {
     @Inject(method = "playerDestroy", at = @At("TAIL"))
-    private void skillAtlas$harvest(Level level, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity, ItemStack tool, CallbackInfo ci) {
-        if (player instanceof ServerPlayer serverPlayer) {
-            HarvestRewards.harvest(serverPlayer, state);
-        }
+    private void skillAtlas$harvest(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, BlockEntity blockEntity, ItemStack tool, CallbackInfo ci) {
+        HarvestRewards.harvest(player, state);
     }
 }
