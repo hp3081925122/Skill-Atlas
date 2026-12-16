@@ -18,7 +18,7 @@ import com.hp.skillatlas.data.Category;
 import com.hp.skillatlas.data.SkillNode;
 import org.joml.Matrix3x2fStack;
 import net.minecraft.advancements.AdvancementNode;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -316,7 +316,7 @@ public final class PickerDialog extends Dialog {
             MobEffect effect = e.getValue();
             Identifier id = e.getKey().identifier();
             IconDrawer icon = (x, y, size) -> {
-                Identifier sprite = Gui.getMobEffectSprite(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect));
+                Identifier sprite = Hud.getMobEffectSprite(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect));
                 Gfx.flush();
                 Matrix3x2fStack pose = Gfx.pose();
                 pose.pushMatrix();

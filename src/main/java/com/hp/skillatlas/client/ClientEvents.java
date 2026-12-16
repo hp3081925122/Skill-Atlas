@@ -78,15 +78,15 @@ public final class ClientEvents {
         public static void onTick(ClientTickEvent.Post event) {
             Minecraft mc = Minecraft.getInstance();
             while (OPEN.consumeClick()) {
-                if (mc.player == null || mc.screen != null) {
+                if (mc.player == null || mc.gui.screen() != null) {
                     continue;
                 }
                 if (!ClientAtlas.ready) {
-                    mc.gui.setOverlayMessage(Component.translatable("skill_atlas.message.not_ready"), true);
+                    mc.gui.hud.setOverlayMessage(Component.translatable("skill_atlas.message.not_ready"), true);
                     ClientAtlas.requestResync();
                     continue;
                 }
-                mc.setScreen(new AtlasScreen());
+                mc.gui.setScreen(new AtlasScreen());
             }
         }
 

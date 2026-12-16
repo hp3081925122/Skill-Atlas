@@ -32,7 +32,7 @@ public final class AtlasScreen extends Screen {
     }
 
     public static AtlasScreen current() {
-        if (Minecraft.getInstance().screen instanceof AtlasScreen s) {
+        if (Minecraft.getInstance().gui.screen() instanceof AtlasScreen s) {
             return s;
         }
         return null;

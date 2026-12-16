@@ -24,3 +24,9 @@ logs/
 
 # Forge 模板附带日志
 forge*changelog.txt
+
+# 迁移过程文档（不推送到远程仓库）
+迁移文档.md
+*迁移文档*.md
+docs/迁移/
+runs/

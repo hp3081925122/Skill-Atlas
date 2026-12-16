@@ -10,6 +10,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import org.slf4j.Logger;
 
+// 注册技能图谱模组的配置、属性、战利品修饰器与网络通道。
 @Mod(SkillAtlas.MOD_ID)
 public final class SkillAtlas {
     public static final String MOD_ID = "skill_atlas";
@@ -21,11 +22,6 @@ public final class SkillAtlas {
         SkillAttributes.register(bus);
         FortuneModifier.register(bus);
         bus.addListener(AtlasNetwork::register);
-        if (KubeJSSupport.active()) {
-            com.hp.skillatlas.kubejs.KubeJSCompat.init(bus);
-        } else if (KubeJSSupport.legacyAddon()) {
-            LOGGER.warn("Standalone Skill Atlas KubeJS addon detected; built-in KubeJS integration is disabled. Remove skill_atlas_kubejs to use the built-in version.");
-        }
     }
 
     public static Identifier id(String path) {

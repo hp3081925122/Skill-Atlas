@@ -19,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientAdvancements;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -286,7 +287,7 @@ public final class Names {
         Object[] parts = args.toArray();
         if (FIELD_ERRORS.contains(key) && !args.isEmpty()) {
             String field = "skill_atlas.field." + args.get(0);
-            if (I18n.exists(field)) {
+            if (Language.getInstance().has(field)) {
                 parts[0] = Component.translatable(field);
             }
         }

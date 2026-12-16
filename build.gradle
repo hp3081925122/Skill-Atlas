@@ -1,26 +1,40 @@
+// 当前文件使用 26.2 NeoForge 的开发、构建和测试配置。
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.147'
+    id 'net.neoforged.moddev' version '2.0.148'
 }
+
 version = project.mod_version
 group = project.mod_group_id
 base { archivesName = "${project.mod_id}-${project.minecraft_version}-neoforge" }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
 repositories {
     mavenCentral()
     maven { url 'https://maven.aliyun.com/repository/public'; content { includeGroup 'com.github.promeg' } }
-    maven { url = 'https://maven.latvian.dev/releases'; metadataSources { mavenPom(); artifact() }; content { includeGroup 'dev.latvian.mods' } }
 }
+
 neoForge {
     version = project.neo_version
     runs {
-        client { client() }
+        client {
+            client()
+            // 透传本地测试工具的窗口隐藏和自动进档参数，不影响常规启动。
+            if (System.getProperty('selfmcp.window') != null) {
+                systemProperty 'selfmcp.window', System.getProperty('selfmcp.window')
+            }
+            if (System.getProperty('selfmcp.world') != null) {
+                systemProperty 'selfmcp.world', System.getProperty('selfmcp.world')
+            }
+        }
         server { server(); programArgument '--nogui' }
         configureEach { logLevel = org.slf4j.event.Level.INFO }
     }
     mods { "${project.mod_id}" { sourceSet(sourceSets.main) } }
 }
+
 neoForge.addModdingDependenciesTo(sourceSets.test)
+
 dependencies {
     jarJar(implementation('com.github.promeg:tinypinyin:2.0.3')) {
         version { strictly '2.0.3'; prefer '2.0.3' }
@@ -28,26 +42,24 @@ dependencies {
     jarJar(implementation('org.ahocorasick:ahocorasick:0.3.0')) {
         version { strictly '0.3.0'; prefer '0.3.0' }
     }
-    compileOnly('dev.latvian.mods:kubejs-neoforge:26.1.2-8.0.7') { transitive = false }
-    compileOnly('dev.latvian.mods:rhino:2101.2.8-build.91') { transitive = false }
-    testImplementation('dev.latvian.mods:kubejs-neoforge:26.1.2-8.0.7') { transitive = false }
-    testImplementation('dev.latvian.mods:rhino:2101.2.8-build.91') { transitive = false }
-    if (project.hasProperty('withKubejs')) {
-        runtimeOnly('dev.latvian.mods:kubejs-neoforge:26.1.2-8.0.7') { transitive = false }
-        runtimeOnly('dev.latvian.mods:rhino:2101.2.8-build.91') { transitive = false }
-    }
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testImplementation 'com.google.code.gson:gson:2.10.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
 }
+
 tasks.named('processResources', ProcessResources).configure {
     def values = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version, mod_authors: mod_authors,
                   mod_license: mod_license, mod_description: mod_description,
                   loader_version_range: loader_version_range, neo_version_range: neo_version_range,
                   minecraft_version_range: minecraft_version_range]
     inputs.properties values
-    filesMatching('META-INF/neoforge.mods.toml') { expand values }
+    filteringCharset = 'UTF-8'
+    filesMatching('META-INF/neoforge.mods.toml') {
+        filteringCharset = 'UTF-8'
+        expand values
+    }
 }
+
 def testRuntime = sourceSets.test.runtimeClasspath
 def testBridge = new File(gradle.gradleUserHomeDir, "caches/skill-atlas-test-classpath/${Integer.toHexString(projectDir.absolutePath.hashCode())}/runtime.jar")
 tasks.register('prepareTestClasspath') {
@@ -62,6 +74,7 @@ tasks.register('prepareTestClasspath') {
         new java.util.jar.JarOutputStream(new FileOutputStream(testBridge), manifest).close()
     }
 }
+
 tasks.named('test', Test).configure {
     useJUnitPlatform()
     testLogging { events 'failed', 'skipped' }
@@ -69,4 +82,9 @@ tasks.named('test', Test).configure {
     inputs.files(testRuntime).withPropertyName('actualRuntimeClasspath').withNormalizer(ClasspathNormalizer)
     classpath = files(testBridge)
 }
-tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs += ['-Xmaxerrs', '1000'] }
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '1000']
+}

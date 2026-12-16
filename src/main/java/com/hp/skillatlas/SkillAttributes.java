@@ -1,7 +1,7 @@
 package com.hp.skillatlas;
 
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -51,30 +51,30 @@ public final class SkillAttributes {
     }
 
     private static void onAttributes(EntityAttributeModificationEvent event) {
-        event.add(EntityType.PLAYER, HEALING_EFFICIENCY);
-        event.add(EntityType.PLAYER, EXPERIENCE_GAIN);
-        event.add(EntityType.PLAYER, LOOTING);
-        event.add(EntityType.PLAYER, FORTUNE);
-        event.add(EntityType.PLAYER, MINING_SPEED);
-        event.add(EntityType.PLAYER, STONE_MINERAL_CHANCE);
-        event.add(EntityType.PLAYER, MINING_EXPERIENCE);
-        event.add(EntityType.PLAYER, HARVEST_EXPERIENCE);
-        event.add(EntityType.PLAYER, FISHING_LURE);
-        event.add(EntityType.PLAYER, FISHING_LUCK);
-        event.add(EntityType.PLAYER, ENCHANTING_LEVEL_CHANCE);
-        event.add(EntityType.PLAYER, JUMP_HEIGHT);
-        event.add(EntityType.PLAYER, FALL_DAMAGE_REDUCTION);
-        event.add(EntityType.PLAYER, SMELTING_SPEED);
-        event.add(EntityType.PLAYER, RAW_ORE_DOUBLE_CHANCE);
-        event.add(EntityType.PLAYER, FUEL_EFFICIENCY);
-        event.add(EntityType.PLAYER, SMELTING_EXPERIENCE);
-        event.add(EntityType.PLAYER, LAPIS_SAVING);
-        event.add(EntityType.PLAYER, ENCHANTING_REFUND);
-        event.add(EntityType.PLAYER, BOOK_COPY);
-        event.add(EntityType.PLAYER, ENCHANTING_INSIGHT);
-        event.add(EntityType.PLAYER, ELYTRA_SPEED);
-        event.add(EntityType.PLAYER, CROP_REPLANTING);
-        event.add(EntityType.PLAYER, HARVEST_YIELD);
+        event.add(EntityTypes.PLAYER, HEALING_EFFICIENCY);
+        event.add(EntityTypes.PLAYER, EXPERIENCE_GAIN);
+        event.add(EntityTypes.PLAYER, LOOTING);
+        event.add(EntityTypes.PLAYER, FORTUNE);
+        event.add(EntityTypes.PLAYER, MINING_SPEED);
+        event.add(EntityTypes.PLAYER, STONE_MINERAL_CHANCE);
+        event.add(EntityTypes.PLAYER, MINING_EXPERIENCE);
+        event.add(EntityTypes.PLAYER, HARVEST_EXPERIENCE);
+        event.add(EntityTypes.PLAYER, FISHING_LURE);
+        event.add(EntityTypes.PLAYER, FISHING_LUCK);
+        event.add(EntityTypes.PLAYER, ENCHANTING_LEVEL_CHANCE);
+        event.add(EntityTypes.PLAYER, JUMP_HEIGHT);
+        event.add(EntityTypes.PLAYER, FALL_DAMAGE_REDUCTION);
+        event.add(EntityTypes.PLAYER, SMELTING_SPEED);
+        event.add(EntityTypes.PLAYER, RAW_ORE_DOUBLE_CHANCE);
+        event.add(EntityTypes.PLAYER, FUEL_EFFICIENCY);
+        event.add(EntityTypes.PLAYER, SMELTING_EXPERIENCE);
+        event.add(EntityTypes.PLAYER, LAPIS_SAVING);
+        event.add(EntityTypes.PLAYER, ENCHANTING_REFUND);
+        event.add(EntityTypes.PLAYER, BOOK_COPY);
+        event.add(EntityTypes.PLAYER, ENCHANTING_INSIGHT);
+        event.add(EntityTypes.PLAYER, ELYTRA_SPEED);
+        event.add(EntityTypes.PLAYER, CROP_REPLANTING);
+        event.add(EntityTypes.PLAYER, HARVEST_YIELD);
     }
 
     public static boolean percent(String id) {
